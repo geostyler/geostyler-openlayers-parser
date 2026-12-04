@@ -604,7 +604,7 @@ class OlStyleUtil {
         return splitStr.join(' ');
       }
       case 'strConcat':
-        return args.join();
+        return args.join('');
       case 'strDefaultIfBlank':
         return (args[0] as string)?.length < 1 ? args[1] as string : args[0] as string;
       case 'strReplace':
