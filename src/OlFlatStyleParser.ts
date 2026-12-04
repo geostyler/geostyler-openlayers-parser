@@ -224,10 +224,12 @@ export class OlFlatStyleParser implements StyleParser<FlatStyleLike> {
       fontSize = OlStyleUtil.getSizeFromOlFont(flatStyle['text-font']);
     }
 
+    const textValue = this.flatTextExpressionToGsLabel(flatStyle['text-value']);
+
     // TODO add missing properties
     return {
       kind: 'Text',
-      label: OlFlatStyleUtil.olExpressionToGsExpression<string>(flatStyle['text-value']),
+      label: textValue,
       color: textFillColor,
       opacity: textFillOpacity,
       haloColor: textStrokeColor,
@@ -251,6 +253,33 @@ export class OlFlatStyleParser implements StyleParser<FlatStyleLike> {
       ),
       padding: OlFlatStyleUtil.olExpressionToGsExpression<number>(flatStyle['text-padding']),
     };
+  }
+
+  flatTextExpressionToGsLabel(textValue: unknown): TextSymbolizer['label'] {
+    if (typeof textValue === 'string' || textValue === undefined) {
+      return textValue;
+    }
+    if (!Array.isArray(textValue)) {
+      return OlFlatStyleUtil.olExpressionToGsExpression<string>(textValue);
+    }
+    if (textValue[0] === 'get' && typeof textValue[1] === 'string') {
+      return `{{${textValue[1]}}}`;
+    }
+    if (textValue[0] === 'concat') {
+      return textValue.slice(1)
+        .map((part: unknown) => {
+          if (typeof part === 'string') {
+            return part;
+          }
+          if (Array.isArray(part) && part[0] === 'get' && typeof part[1] === 'string') {
+            return `{{${part[1]}}}`;
+          }
+          const expression = this.flatTextExpressionToGsLabel(part);
+          return typeof expression === 'string' ? expression : '';
+        })
+        .join('');
+    }
+    return OlFlatStyleUtil.olExpressionToGsExpression<string>(textValue);
   }
 
   flatStyleToGeoStylerIconSymbolizer(flatStyle: FlatStyle): IconSymbolizer {

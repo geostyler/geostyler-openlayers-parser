@@ -357,6 +357,24 @@ describe('OlFlatStyleUtil', () => {
         args: ['foo']
       });
     });
+    it('can read a "concat" expression', () => {
+      const input = ['concat', ['get', 'nomcarrout'], ', ', ['get', 'id_vllrela']];
+      const output = OlFlatStyleUtil.olExpressionToGsExpression(input);
+      expect(output).toEqual({
+        name: 'strConcat',
+        args: [
+          {
+            name: 'property',
+            args: ['nomcarrout']
+          },
+          ', ',
+          {
+            name: 'property',
+            args: ['id_vllrela']
+          }
+        ]
+      });
+    });
     it('can read a "+" expression', () => {
       const input = ['+', 1, 2];
       const output = OlFlatStyleUtil.olExpressionToGsExpression(input);

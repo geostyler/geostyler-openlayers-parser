@@ -78,6 +78,7 @@ const invertedFilterMap: Partial<Record<typeof filterNames[number], Operator>> =
 
 const expressionNames = [
   'get',
+  'concat',
   '*',
   '/',
   '+',
@@ -115,7 +116,7 @@ const functionNameMap: Record<GeoStylerFunction['name'], typeof expressionNames[
   // numberFormat: 'number-format', // TODO: this could be done in theory but gs and mb use different format approaches
   strAbbreviate: null,
   strCapitalize: null,
-  strConcat: null,
+  strConcat: 'concat',
   strDefaultIfBlank: 'string',
   strEndsWith: null,
   strEqualsIgnoreCase: null,

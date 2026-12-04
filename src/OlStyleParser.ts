@@ -1763,8 +1763,8 @@ export class OlStyleParser implements StyleParser<OlStyleLike> {
     const suffix = '\\}\\}';
     const regExp = new RegExp(prefix + '.*?' + suffix, 'g');
     let regExpRes;
-    if (!isGeoStylerStringFunction(symbolizer.label)) {
-      regExpRes = symbolizer.label ? symbolizer.label.match(regExp) : null;
+    if (!isGeoStylerStringFunction(symbolizer.label) && typeof symbolizer.label === 'string') {
+      regExpRes = symbolizer.label.match(regExp);
     }
     if (regExpRes) {
       // if it contains a placeholder
