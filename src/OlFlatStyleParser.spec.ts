@@ -11,6 +11,7 @@ import pointOpaquePoint from '../data/styles/point_opaquepoint';
 import multiTwoRulesSimplepoint from '../data/styles/multi_twoRulesSimplepoint';
 import filterSimpleFilter from '../data/styles/filter_simpleFilter';
 import filterNestedFilter from '../data/styles/filter_nestedFilter';
+import getConcatAttributes from '../data/styles/get_concat_attributes';
 
 import ol_polygon_simple from '../data/olFlatStyles/polygon_simple';
 import ol_line_simpleline from '../data/olFlatStyles/line_simpleline';
@@ -21,6 +22,7 @@ import ol_point_opaquepoint from '../data/olFlatStyles/point_opaquepoint';
 import ol_multi_twoRulesSimplepoint from '../data/olFlatStyles/multi_twoRulesSimplepoint';
 import ol_filter_simpleFilter from '../data/olFlatStyles/filter_simpleFilter';
 import ol_filter_nestedFilter from '../data/olFlatStyles/filter_nestedFilter';
+import ol_get_concat_attributes from '../data/olFlatStyles/get_concat_attributes';
 
 it('OlFlatStyleParser is defined', () => {
   expect(OlFlatStyleParser).toBeDefined();
@@ -36,6 +38,12 @@ describe('OlFlatStyleParser implements StyleParser', () => {
   describe('#readStyle', () => {
     it('is defined', () => {
       expect(styleParser.readStyle).toBeDefined();
+    });
+
+    it('reads a FlatRule array with attribute get and concat', async () => {
+      const { output: geostylerStyle } = await styleParser.readStyle(ol_get_concat_attributes);
+      expect(geostylerStyle).toBeDefined();
+      expect(geostylerStyle).toEqual(getConcatAttributes);
     });
 
     it('reads a FlatFill style', async () => {
