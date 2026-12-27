@@ -396,12 +396,11 @@ class OlFlatStyleUtil {
       }
       case 'in': {
         const needle = this.olExpressionToGsExpression(args.shift());
-        let haystack: number[] | string[] = [];
-        if (args[0] === 'literal') {
-          haystack = args[0].pop();
-        } else {
-          haystack = args[0];
-        }
+        // string haystacks have to be wrapped in a literal expression,
+        // e.g. ['literal', ['a', 'b']]
+        const haystack: number[] | string[] = Array.isArray(args[0]) && args[0][0] === 'literal'
+          ? args[0][1]
+          : args[0];
         func = {
           name: functionName,
           args: [needle, ...haystack]

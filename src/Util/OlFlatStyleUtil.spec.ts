@@ -563,6 +563,15 @@ describe('OlFlatStyleUtil', () => {
         args: [1, 2, 3]
       });
     });
+    it('can read a "in" expression with a literal haystack', () => {
+      const input = ['in', ['get', 'type'], ['literal', ['park', 'forest']]];
+      const output = OlFlatStyleUtil.olExpressionToGsExpression(input);
+      expect(output).toEqual({
+        name: 'in',
+        args: [{ name: 'property', args: ['type'] }, 'park', 'forest']
+      });
+      expect(input).toEqual(['in', ['get', 'type'], ['literal', ['park', 'forest']]]);
+    });
     it('can read a "<" expression', () => {
       const input = ['<', 1, 2];
       const output = OlFlatStyleUtil.olExpressionToGsExpression(input);
