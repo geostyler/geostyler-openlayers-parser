@@ -994,14 +994,16 @@ export class OlStyleParser implements StyleParser<OlStyleLike> {
           alreadyMatchedByRule = true;
 
           rule.symbolizers.forEach((symb: Symbolizer) => {
+            // A hidden symbolizer must not produce a style. Pushing `null` here
+            // leaves null entries in the style array, which OpenLayers cannot render.
             if (symb.visibility === false) {
-              styles.push(null);
+              return;
             }
 
             if (isGeoStylerBooleanFunction(symb.visibility)) {
               const visibility = this.olStyleUtil.evaluateFunction(symb.visibility, feature) as boolean;
               if (!visibility) {
-                styles.push(null);
+                return;
               }
             }
 
